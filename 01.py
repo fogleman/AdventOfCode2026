@@ -1,11 +1,9 @@
-import collections
+from collections import Counter
+from functools import reduce
+from operator import mul
 import fileinput
 
-values = list(map(int, fileinput.input()))
-counter = collections.Counter(values)
+c = [x[0] for x in Counter(map(int, fileinput.input())).most_common()]
 
-top = [x[0] for x in counter.most_common(3)]
-print(top[0] * top[1] * top[2])
-
-bottom = [x[0] for x in counter.most_common()[-3:]]
-print(bottom[0] * bottom[1] * bottom[2])
+print(reduce(mul, c[:3]))
+print(reduce(mul, c[-3:]))
